@@ -7,7 +7,7 @@ import pandas as pd
 HOUSE_COLUMN = "Hogwarts House"
 
 
-def load_feature_names(features_path): # Done
+def load_feature_names(features_path): 
     path = Path(features_path)
     if not path.is_file():
         raise FileNotFoundError(f"Features file not found: {path}")
@@ -20,7 +20,7 @@ def load_feature_names(features_path): # Done
     return features
 
 
-def load_dataset(dataset_path, features, require_labels=True): # Done
+def load_dataset(dataset_path, features, require_labels=True): 
     path = Path(dataset_path)
     if not path.is_file():
         raise FileNotFoundError(f"Dataset not found: {path}")
@@ -42,7 +42,7 @@ def load_dataset(dataset_path, features, require_labels=True): # Done
     return X, y
 
 
-def fit_preprocessor(X): # Done
+def fit_preprocessor(X): 
     X = _validate_matrix(X)
     means = np.empty(X.shape[1], dtype=float)
     standard_deviations = np.empty(X.shape[1], dtype=float)
@@ -66,7 +66,7 @@ def fit_preprocessor(X): # Done
     return means, standard_deviations
 
 
-def transform_features(X, means, standard_deviations): # Done
+def transform_features(X, means, standard_deviations): 
     X = _validate_matrix(X).copy()
     means = np.asarray(means, dtype=float)
     standard_deviations = np.asarray(standard_deviations, dtype=float)
@@ -88,13 +88,13 @@ def transform_features(X, means, standard_deviations): # Done
     return X
 
 
-def fit_transform_features(X): # Done
+def fit_transform_features(X): 
     means, standard_deviations = fit_preprocessor(X)
     transformed = transform_features(X, means, standard_deviations)
     return transformed, means, standard_deviations
 
 
-def _validate_matrix(X): # Done
+def _validate_matrix(X): 
     X = np.asarray(X, dtype=float)
     if X.ndim != 2:
         raise ValueError("Features must be a two-dimensional matrix")
