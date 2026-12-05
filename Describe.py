@@ -92,21 +92,25 @@ def MyDescribe(df):
         "count":[],
         "mean":[],
         "std":[],
+        "variance":[],
         "min":[],
         "25%":[],
         "50%":[],
         "75%":[],
-        "max":[]
+        "max":[],
+        "range":[]
     }
     for i in df:
         data["count"].append(countdf)
         data["mean"].append(Mymean(df[i],countdf))
         data["std"].append(StandardDeviation(df[i],Mymean(df[i],countdf),countdf))
+        data["variance"].append(StandardDeviation(df[i],Mymean(df[i],countdf),countdf) ** 2)
         data["min"].append(Mymin(df[i]))
         data["25%"].append(Myquartile25(df[i]))
         data["50%"].append(MyMedian(df[i]))
         data["75%"].append(Myquartile75(df[i]))
         data["max"].append(Mymax(df[i]))
+        data["range"].append(Mymax(df[i]) - Mymin(df[i]))
 
     print("      ", end="")
     columns = df.columns

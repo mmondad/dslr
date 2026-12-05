@@ -14,7 +14,7 @@ from preprocessing import (
 )
 
 
-DEFAULT_FEATURES_PATH = Path(__file__).resolve().parent / "dslr_kh/matiere-model.txt"
+DEFAULT_FEATURES_PATH = Path(__file__).resolve().parent / "matiere-model.txt"
 
 
 def cross_validate(X, labels, folds, learning_rate, iterations, seed=42):
